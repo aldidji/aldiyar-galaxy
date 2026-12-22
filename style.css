@@ -1,0 +1,201 @@
+:root {
+  --ink: #12143a;
+  --ink-deep: #0c0e2b;
+  --panel: #1c1f4d;
+  --line: #343a7a;
+  --text: #eef0ff;
+  --muted: #b4b9e6;
+  --amber: #ffb84d;
+  --ice: #7fd6e6;
+}
+
+body {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  background-color: var(--ink);
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--ice); }
+a:hover { color: var(--amber); }
+
+/* Навбар */
+.navbar {
+  --bs-navbar-color: var(--muted);
+  --bs-navbar-hover-color: var(--text);
+  --bs-navbar-active-color: var(--amber);
+  background-color: var(--ink-deep);
+  border-bottom: 1px solid var(--line);
+}
+.navbar-brand {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+}
+.navbar-brand:hover { color: var(--amber); }
+
+/* Кнопки */
+.btn-amber {
+  background-color: var(--amber);
+  border: 0;
+  color: #1b1500;
+  font-weight: 600;
+}
+.btn-amber:hover { background-color: #ffc974; color: #1b1500; }
+.btn-outline-ice {
+  border: 1px solid var(--ice);
+  color: var(--ice);
+}
+.btn-outline-ice:hover { background-color: var(--ice); color: var(--ink-deep); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* Главный экран: фото Млечного Пути с тёмной вуалью, чтобы текст читался */
+.hero {
+  padding: 7rem 0 8rem;
+  background-color: var(--ink-deep);
+  background-image:
+    linear-gradient(90deg, rgba(12, 14, 43, 0.92) 0%, rgba(12, 14, 43, 0.65) 55%, rgba(12, 14, 43, 0.3) 100%),
+    url("../img/milky-way.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.hero h1 { font-size: 3.6rem; }
+
+/* Фотографии на страницах */
+.photo img { width: 100%; height: auto; border: 1px solid var(--line); }
+.photo figcaption { color: var(--muted); }
+
+/* Карточки */
+.card-space {
+  --bs-card-bg: var(--panel);
+  --bs-card-border-color: var(--line);
+  --bs-card-color: var(--text);
+  border-radius: 0.75rem;
+}
+.planet-card:hover { border-color: var(--amber); }
+
+/* Планеты, нарисованные на CSS */
+.orb {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  box-shadow: inset -14px -10px 24px rgba(0, 0, 0, 0.45);
+}
+.mercury { background: radial-gradient(circle at 30% 30%, #d9d2c8, #8d857b); }
+.venus   { background: radial-gradient(circle at 30% 30%, #ffe3a8, #c78b3c); }
+.earth   { background: radial-gradient(circle at 30% 30%, #7fd0ff, #1f6fb5 60%, #1d7a4a); }
+.mars    { background: radial-gradient(circle at 30% 30%, #ff9d73, #a8451f); }
+.jupiter { background: repeating-linear-gradient(170deg, #e8c9a0 0 10px, #b78454 10px 20px); }
+.ringed  { background: radial-gradient(circle at 30% 30%, #f3dba0, #b88f45); position: relative; }
+.uranus  { background: radial-gradient(circle at 30% 30%, #c8f5f5, #5db7c2); }
+.neptune { background: radial-gradient(circle at 30% 30%, #8fb2ff, #2a47b5); }
+
+.ringed::after {
+  content: "";
+  position: absolute;
+  top: 42%;
+  left: -25%;
+  width: 150%;
+  height: 16%;
+  border: 5px solid rgba(255, 214, 150, 0.6);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+/* Факты */
+.fact {
+  padding: 3rem 4rem;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  text-align: left;
+}
+.fact-num {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  color: var(--amber);
+  margin-bottom: 0.25rem;
+}
+
+/* Таблица и аккордеон */
+.table { --bs-table-bg: transparent; }
+.accordion { --bs-accordion-bg: var(--panel); --bs-accordion-border-color: var(--line); }
+
+/* Футер */
+.site-footer {
+  background-color: var(--ink-deep);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-brand {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+}
+
+/* Адаптивность */
+@media (max-width: 991.98px) {
+  .hero { padding: 4.5rem 0 5rem; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero { background-image: linear-gradient(rgba(12, 14, 43, 0.82), rgba(12, 14, 43, 0.82)), url("../img/milky-way.jpg"); }
+}
+@media (max-width: 575.98px) {
+  .hero h1 { font-size: 2.2rem; }
+  .fact { padding: 2rem 2.5rem; }
+  .fact-num { font-size: 1.6rem; }
+}
+
+/* ===== Плавность и новые блоки ===== */
+html { scroll-behavior: smooth; }
+body { background-image: linear-gradient(180deg, var(--ink) 0%, #0e1030 100%); background-attachment: fixed; }
+
+.navbar { background-color: rgba(12, 14, 43, 0.88); backdrop-filter: blur(8px); }
+.nav-link, .btn, .card-space, .orb, .opt { transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.3s ease, box-shadow 0.3s ease; }
+
+.card-space { border-radius: 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.card-space:hover { transform: translateY(-4px); border-color: var(--amber); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+.card-space:has(form):hover, .card-space:has(#quiz):hover { transform: none; border-color: var(--line); }
+.planet-card:hover .orb { transform: scale(1.08); }
+.btn:hover { transform: translateY(-1px); }
+
+.hero { box-shadow: inset 0 -90px 80px -50px var(--ink); }
+.stat { font-family: "Syne", sans-serif; font-weight: 800; font-size: 2.4rem; color: var(--amber); margin-bottom: 0; }
+.contact-list li { margin-bottom: 0.6rem; }
+
+.modal-content { background-color: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
+.accordion { --bs-accordion-border-radius: 1rem; }
+.photo img { border-radius: 1rem; }
+
+/* Тест */
+.opt { background-color: transparent; border: 1px solid var(--line); color: var(--text); text-align: left; padding: 0.75rem 1rem; border-radius: 0.75rem; }
+.opt:hover:not(:disabled) { border-color: var(--ice); background-color: rgba(127, 214, 230, 0.08); }
+.opt.correct { border-color: #5fd38d; background-color: rgba(95, 211, 141, 0.15); opacity: 1; }
+.opt.wrong { border-color: #ff7a7a; background-color: rgba(255, 122, 122, 0.15); opacity: 1; }
+.progress { --bs-progress-bg: var(--ink); --bs-progress-bar-bg: var(--amber); height: 0.5rem; }
+
+/* Плавное появление страницы */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+main > *, .hero .container { animation: rise 0.7s ease both; }
+main > *:nth-child(2) { animation-delay: 0.08s; }
+main > *:nth-child(3) { animation-delay: 0.16s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 575.98px) { .stat { font-size: 1.6rem; } }
+
+/* Название сайта: обычный регистр, поэтому разрядка меньше */
+.navbar-brand, .footer-brand { letter-spacing: 0.03em; }
